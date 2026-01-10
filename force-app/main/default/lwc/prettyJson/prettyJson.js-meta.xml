@@ -11,10 +11,12 @@
     <targetConfigs>
         <targetConfig targets="lightning__AppPage,lightning__HomePage">
             <property name="jsonString" type="String" label="JSON String" description="The JSON string to display"/>
+            <property name="colorTheme" type="String" label="Color Theme" description="Color theme for JSON syntax highlighting. Valid values: 'default', 'warm', 'cool', or 'black'. Default: 'default'"/>
         </targetConfig>
         <targetConfig targets="lightning__RecordPage">
             <property name="fieldApiName" type="String" label="Field API Name" description="API name of the field containing JSON. Format: ObjectApiName.FieldApiName (e.g., Account.Description__c or Contact.Custom_JSON__c). Leave empty to use JSON String instead."/>
             <property name="jsonString" type="String" label="JSON String (Alternative)" description="Alternatively, provide JSON string directly. Only used if Field API Name is empty."/>
+            <property name="colorTheme" type="String" label="Color Theme" description="Color theme for JSON syntax highlighting. Valid values: 'default', 'warm', 'cool', or 'black'. Default: 'default'"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

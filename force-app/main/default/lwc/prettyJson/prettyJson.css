@@ -5,6 +5,186 @@
     position: relative;
 }
 
+/* Theme: Default (standard JSON syntax highlighting) */
+:global(.theme-default) :global(.json-key) {
+    color: #881391; /* purple */
+    font-weight: 500;
+}
+
+:global(.theme-default) :global(.json-string) {
+    color: #22863a; /* green */
+}
+
+:global(.theme-default) :global(.json-number) {
+    color: #005cc5; /* blue */
+}
+
+:global(.theme-default) :global(.json-boolean) {
+    color: #e36209; /* orange */
+}
+
+:global(.theme-default) :global(.json-null) {
+    color: #6a737d; /* gray */
+}
+
+:global(.theme-default) :global(.json-brace),
+:global(.theme-default) :global(.json-bracket) {
+    color: #24292e; /* dark gray/black */
+    font-weight: bold;
+}
+
+:global(.theme-default) :global(.json-collapsed) {
+    color: #6a737d; /* gray */
+    font-style: italic;
+}
+
+:global(.theme-default) :global(.json-undefined) {
+    color: #6a737d; /* gray */
+}
+
+:global(.theme-default) :global(.json-toggle) {
+    color: #6a737d; /* gray */
+}
+
+:global(.theme-default) :global(.json-toggle:hover) {
+    color: #881391; /* purple */
+}
+
+/* Theme: Warm */
+:global(.theme-warm) :global(.json-key) {
+    color: #d97706; /* warm orange */
+    font-weight: 500;
+}
+
+:global(.theme-warm) :global(.json-string) {
+    color: #dc2626; /* warm red */
+}
+
+:global(.theme-warm) :global(.json-number) {
+    color: #ea580c; /* warm orange-red */
+}
+
+:global(.theme-warm) :global(.json-boolean) {
+    color: #f59e0b; /* warm amber */
+}
+
+:global(.theme-warm) :global(.json-null) {
+    color: #78716c; /* warm gray */
+}
+
+:global(.theme-warm) :global(.json-brace),
+:global(.theme-warm) :global(.json-bracket) {
+    color: #1c1917; /* dark warm */
+    font-weight: bold;
+}
+
+:global(.theme-warm) :global(.json-collapsed) {
+    color: #78716c; /* warm gray */
+    font-style: italic;
+}
+
+:global(.theme-warm) :global(.json-undefined) {
+    color: #78716c; /* warm gray */
+}
+
+:global(.theme-warm) :global(.json-toggle) {
+    color: #78716c; /* warm gray */
+}
+
+:global(.theme-warm) :global(.json-toggle:hover) {
+    color: #d97706; /* warm orange */
+}
+
+/* Theme: Cool */
+:global(.theme-cool) :global(.json-key) {
+    color: #7c3aed; /* cool purple */
+    font-weight: 500;
+}
+
+:global(.theme-cool) :global(.json-string) {
+    color: #2563eb; /* cool blue */
+}
+
+:global(.theme-cool) :global(.json-number) {
+    color: #059669; /* cool green */
+}
+
+:global(.theme-cool) :global(.json-boolean) {
+    color: #0891b2; /* cool cyan */
+}
+
+:global(.theme-cool) :global(.json-null) {
+    color: #64748b; /* cool gray */
+}
+
+:global(.theme-cool) :global(.json-brace),
+:global(.theme-cool) :global(.json-bracket) {
+    color: #0f172a; /* dark cool */
+    font-weight: bold;
+}
+
+:global(.theme-cool) :global(.json-collapsed) {
+    color: #64748b; /* cool gray */
+    font-style: italic;
+}
+
+:global(.theme-cool) :global(.json-undefined) {
+    color: #64748b; /* cool gray */
+}
+
+:global(.theme-cool) :global(.json-toggle) {
+    color: #64748b; /* cool gray */
+}
+
+:global(.theme-cool) :global(.json-toggle:hover) {
+    color: #7c3aed; /* cool purple */
+}
+
+/* Theme: Black */
+:global(.theme-black) :global(.json-key) {
+    color: #fbbf24; /* bright yellow */
+    font-weight: 500;
+}
+
+:global(.theme-black) :global(.json-string) {
+    color: #34d399; /* bright green */
+}
+
+:global(.theme-black) :global(.json-number) {
+    color: #60a5fa; /* bright blue */
+}
+
+:global(.theme-black) :global(.json-boolean) {
+    color: #f472b6; /* bright pink */
+}
+
+:global(.theme-black) :global(.json-null) {
+    color: #9ca3af; /* light gray */
+}
+
+:global(.theme-black) :global(.json-brace),
+:global(.theme-black) :global(.json-bracket) {
+    color: #f9fafb; /* almost white */
+    font-weight: bold;
+}
+
+:global(.theme-black) :global(.json-collapsed) {
+    color: #9ca3af; /* light gray */
+    font-style: italic;
+}
+
+:global(.theme-black) :global(.json-undefined) {
+    color: #9ca3af; /* light gray */
+}
+
+:global(.theme-black) :global(.json-toggle) {
+    color: #9ca3af; /* light gray */
+}
+
+:global(.theme-black) :global(.json-toggle:hover) {
+    color: #fbbf24; /* bright yellow */
+}
+
 .slds-card__body {
     position: relative;
 }
@@ -12,7 +192,7 @@
 .copy-button {
     position: absolute;
     top: 0.5rem;
-    right: 1rem;
+    right: 1.5rem;
     z-index: 10;
     background-color: var(--slds-g-color-neutral-base-100, #ffffff);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -39,16 +219,11 @@
     text-align: center;
     font-size: 0.8em;
     margin-right: 0.25em;
-    color: var(--slds-g-color-neutral-base-50, #706e6b);
     transition: color 0.2s;
 }
 
-.json-toggle:hover {
-    color: var(--slds-g-color-brand-base-50, #0176d3);
-}
-
 .json-toggle:focus {
-    outline: 2px solid var(--slds-g-color-brand-base-50, #0176d3);
+    outline: 2px solid currentColor;
     outline-offset: 2px;
     border-radius: 2px;
 }
@@ -58,38 +233,3 @@
     width: 100%;
 }
 
-.json-key {
-    color: var(--slds-g-color-brand-base-30, #a855f7);
-    font-weight: 500;
-}
-
-.json-string {
-    color: var(--slds-g-color-brand-base-40, #1a1aa6);
-}
-
-.json-number {
-    color: var(--slds-g-color-brand-base-40, #1c00cf);
-}
-
-.json-boolean {
-    color: var(--slds-g-color-brand-base-50, #0176d3);
-}
-
-.json-null {
-    color: var(--slds-g-color-neutral-base-50, #706e6b);
-}
-
-.json-brace,
-.json-bracket {
-    color: var(--slds-g-color-neutral-base-10, #080707);
-    font-weight: bold;
-}
-
-.json-collapsed {
-    color: var(--slds-g-color-neutral-base-50, #706e6b);
-    font-style: italic;
-}
-
-.json-undefined {
-    color: var(--slds-g-color-neutral-base-50, #706e6b);
-}

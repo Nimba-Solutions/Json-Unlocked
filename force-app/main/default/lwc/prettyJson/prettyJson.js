@@ -5,6 +5,7 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 export default class PrettyJson extends LightningElement {
     _jsonString = '';
     _fieldApiName = '';
+    _colorTheme = 'default';
     
     formattedJson = '';
     hasError = false;
@@ -12,6 +13,70 @@ export default class PrettyJson extends LightningElement {
     collapsedPaths = new Set();
 
     @api recordId;
+
+    @api
+    get colorTheme() {
+        return this._colorTheme;
+    }
+
+    set colorTheme(value) {
+        const validThemes = ['black', 'warm', 'cool', 'default'];
+        this._colorTheme = validThemes.includes(value) ? value : 'default';
+    }
+
+    get themeClass() {
+        return `json-viewer theme-${this._colorTheme}`;
+    }
+
+    getThemeColors() {
+        const themes = {
+            default: {
+                key: '#0d47a1', // very dark blue
+                string: '#bf360c', // very dark orange/red
+                number: '#0d47a1', // very dark blue
+                boolean: '#bf360c', // very dark orange/red
+                null: '#424242', // very dark gray
+                brace: '#000000', // black
+                collapsed: '#424242', // very dark gray
+                toggle: '#424242', // very dark gray
+                toggleHover: '#0d47a1' // very dark blue
+            },
+            warm: {
+                key: '#d97706',
+                string: '#dc2626',
+                number: '#ea580c',
+                boolean: '#f59e0b',
+                null: '#78716c',
+                brace: '#1c1917',
+                collapsed: '#78716c',
+                toggle: '#78716c',
+                toggleHover: '#d97706'
+            },
+            cool: {
+                key: '#7c3aed',
+                string: '#2563eb',
+                number: '#059669',
+                boolean: '#0891b2',
+                null: '#64748b',
+                brace: '#0f172a',
+                collapsed: '#64748b',
+                toggle: '#64748b',
+                toggleHover: '#7c3aed'
+            },
+            black: {
+                key: '#fbbf24',
+                string: '#34d399',
+                number: '#60a5fa',
+                boolean: '#f472b6',
+                null: '#9ca3af',
+                brace: '#f9fafb',
+                collapsed: '#9ca3af',
+                toggle: '#9ca3af',
+                toggleHover: '#fbbf24'
+            }
+        };
+        return themes[this._colorTheme] || themes.default;
+    }
 
     @api
     get jsonString() {
@@ -107,8 +172,9 @@ export default class PrettyJson extends LightningElement {
     }
 
     renderJson(obj, indent, path) {
+        const colors = this.getThemeColors();
         if (obj === null) {
-            return `<span class="json-null">null</span>`;
+            return `<span class="json-null" style="color: ${colors.null}">null</span>`;
         }
 
         const type = Array.isArray(obj) ? 'array' : typeof obj;
@@ -120,35 +186,36 @@ export default class PrettyJson extends LightningElement {
             case 'array':
                 return this.renderArray(obj, indent, path, isCollapsed);
             case 'string':
-                return `<span class="json-string">"${this.escapeHtml(obj)}"</span>`;
+                return `<span class="json-string" style="color: ${colors.string}">"${this.escapeHtml(obj)}"</span>`;
             case 'number':
-                return `<span class="json-number">${obj}</span>`;
+                return `<span class="json-number" style="color: ${colors.number}">${obj}</span>`;
             case 'boolean':
-                return `<span class="json-boolean">${obj}</span>`;
+                return `<span class="json-boolean" style="color: ${colors.boolean}">${obj}</span>`;
             default:
-                return `<span class="json-undefined">${String(obj)}</span>`;
+                return `<span class="json-undefined" style="color: ${colors.null}">${String(obj)}</span>`;
         }
     }
 
     renderObject(obj, indent, path, isCollapsed) {
+        const colors = this.getThemeColors();
         const keys = Object.keys(obj);
         if (keys.length === 0) {
-            return `<span class="json-brace">{</span> <span class="json-brace">}</span>`;
+            return `<span class="json-brace" style="color: ${colors.brace}; font-weight: bold">{</span> <span class="json-brace" style="color: ${colors.brace}; font-weight: bold">}</span>`;
         }
 
         const nextIndent = indent + '  ';
         const toggleClass = isCollapsed ? 'collapsed' : 'expanded';
         const toggleIcon = isCollapsed ? '▶' : '▼';
         
-        let html = `<span class="json-toggle" data-path="${path}" role="button" tabindex="0">${toggleIcon}</span> `;
-        html += `<span class="json-brace">{</span>`;
+        let html = `<span class="json-toggle" data-path="${path}" role="button" tabindex="0" style="color: ${colors.toggle}">${toggleIcon}</span> `;
+        html += `<span class="json-brace" style="color: ${colors.brace}; font-weight: bold">{</span>`;
         
         if (!isCollapsed) {
             html += '<div class="json-content">';
             keys.forEach((key, index) => {
                 const keyPath = path === 'root' ? key : `${path}.${key}`;
                 html += `<div class="json-line" style="padding-left: ${indent.length}ch;">`;
-                html += `<span class="json-key">"${this.escapeHtml(key)}"</span>: `;
+                html += `<span class="json-key" style="color: ${colors.key}; font-weight: 500">"${this.escapeHtml(key)}"</span>: `;
                 html += this.renderJson(obj[key], nextIndent, keyPath);
                 if (index < keys.length - 1) {
                     html += ',';
@@ -156,26 +223,27 @@ export default class PrettyJson extends LightningElement {
                 html += '</div>';
             });
             html += '</div>';
-            html += `<div class="json-line" style="padding-left: ${indent.length}ch;"><span class="json-brace">}</span></div>`;
+            html += `<div class="json-line" style="padding-left: ${indent.length}ch;"><span class="json-brace" style="color: ${colors.brace}; font-weight: bold">}</span></div>`;
         } else {
-            html += ` <span class="json-collapsed">... ${keys.length} ${keys.length === 1 ? 'key' : 'keys'}</span> `;
-            html += `<span class="json-brace">}</span>`;
+            html += ` <span class="json-collapsed" style="color: ${colors.collapsed}; font-style: italic">... ${keys.length} ${keys.length === 1 ? 'key' : 'keys'}</span> `;
+            html += `<span class="json-brace" style="color: ${colors.brace}; font-weight: bold">}</span>`;
         }
 
         return html;
     }
 
     renderArray(arr, indent, path, isCollapsed) {
+        const colors = this.getThemeColors();
         if (arr.length === 0) {
-            return `<span class="json-bracket">[</span> <span class="json-bracket">]</span>`;
+            return `<span class="json-bracket" style="color: ${colors.brace}; font-weight: bold">[</span> <span class="json-bracket" style="color: ${colors.brace}; font-weight: bold">]</span>`;
         }
 
         const nextIndent = indent + '  ';
         const toggleClass = isCollapsed ? 'collapsed' : 'expanded';
         const toggleIcon = isCollapsed ? '▶' : '▼';
         
-        let html = `<span class="json-toggle" data-path="${path}" role="button" tabindex="0">${toggleIcon}</span> `;
-        html += `<span class="json-bracket">[</span>`;
+        let html = `<span class="json-toggle" data-path="${path}" role="button" tabindex="0" style="color: ${colors.toggle}">${toggleIcon}</span> `;
+        html += `<span class="json-bracket" style="color: ${colors.brace}; font-weight: bold">[</span>`;
         
         if (!isCollapsed) {
             html += '<div class="json-content">';
@@ -189,10 +257,10 @@ export default class PrettyJson extends LightningElement {
                 html += '</div>';
             });
             html += '</div>';
-            html += `<div class="json-line" style="padding-left: ${indent.length}ch;"><span class="json-bracket">]</span></div>`;
+            html += `<div class="json-line" style="padding-left: ${indent.length}ch;"><span class="json-bracket" style="color: ${colors.brace}; font-weight: bold">]</span></div>`;
         } else {
-            html += ` <span class="json-collapsed">... ${arr.length} ${arr.length === 1 ? 'item' : 'items'}</span> `;
-            html += `<span class="json-bracket">]</span>`;
+            html += ` <span class="json-collapsed" style="color: ${colors.collapsed}; font-style: italic">... ${arr.length} ${arr.length === 1 ? 'item' : 'items'}</span> `;
+            html += `<span class="json-bracket" style="color: ${colors.brace}; font-weight: bold">]</span>`;
         }
 
         return html;
@@ -218,21 +286,26 @@ export default class PrettyJson extends LightningElement {
         // Update the DOM manually for HTML content
         const container = this.template.querySelector('.json-output');
         if (container) {
+            // Apply theme class to the container
+            container.className = `json-output theme-${this._colorTheme}`;
             if (this.formattedJson) {
                 container.innerHTML = this.formattedJson;
                 
-                // Attach click handlers to toggle elements
+                // Apply hover styles to toggle elements
+                const colors = this.getThemeColors();
                 const toggles = container.querySelectorAll('.json-toggle');
                 toggles.forEach(toggle => {
-                    // Remove existing listeners by cloning
-                    const newToggle = toggle.cloneNode(true);
-                    toggle.parentNode.replaceChild(newToggle, toggle);
-                    
-                    newToggle.addEventListener('click', (e) => {
+                    toggle.addEventListener('mouseenter', () => {
+                        toggle.style.color = colors.toggleHover;
+                    });
+                    toggle.addEventListener('mouseleave', () => {
+                        toggle.style.color = colors.toggle;
+                    });
+                    toggle.addEventListener('click', (e) => {
                         e.stopPropagation();
                         this.handleToggleClick(e);
                     });
-                    newToggle.addEventListener('keydown', (e) => {
+                    toggle.addEventListener('keydown', (e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             e.stopPropagation();
