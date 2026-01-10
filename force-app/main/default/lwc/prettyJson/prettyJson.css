@@ -1,0 +1,81 @@
+.json-viewer {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.json-container {
+    overflow-x: auto;
+    padding: var(--slds-spacing-medium, 1rem);
+    border-radius: var(--slds-border-radius-medium, 0.25rem);
+    background-color: var(--slds-g-color-neutral-base-95, #fafaf9);
+    border: 1px solid var(--slds-g-color-border-base-4, #e5e5e5);
+}
+
+.json-line {
+    white-space: pre;
+    min-height: 1.5em;
+}
+
+.json-toggle {
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+    font-size: 0.8em;
+    margin-right: 0.25em;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    transition: color 0.2s;
+}
+
+.json-toggle:hover {
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.json-toggle:focus {
+    outline: 2px solid var(--slds-g-color-brand-base-50, #0176d3);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.json-content {
+    display: inline-block;
+    width: 100%;
+}
+
+.json-key {
+    color: var(--slds-g-color-brand-base-30, #a855f7);
+    font-weight: 500;
+}
+
+.json-string {
+    color: var(--slds-g-color-brand-base-40, #1a1aa6);
+}
+
+.json-number {
+    color: var(--slds-g-color-brand-base-40, #1c00cf);
+}
+
+.json-boolean {
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.json-null {
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+}
+
+.json-brace,
+.json-bracket {
+    color: var(--slds-g-color-neutral-base-10, #080707);
+    font-weight: bold;
+}
+
+.json-collapsed {
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    font-style: italic;
+}
+
+.json-undefined {
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+}
