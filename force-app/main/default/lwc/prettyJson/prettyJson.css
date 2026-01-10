@@ -2,10 +2,20 @@
     font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
     font-size: 14px;
     line-height: 1.5;
+    position: relative;
+}
+
+.slds-card__body {
+    position: relative;
 }
 
 .copy-button {
-    margin-left: auto;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    z-index: 10;
+    background-color: var(--slds-g-color-neutral-base-100, #ffffff);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .json-container {
