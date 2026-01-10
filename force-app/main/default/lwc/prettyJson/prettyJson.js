@@ -78,6 +78,10 @@ export default class PrettyJson extends LightningElement {
         return [];
     }
 
+    get hasErrorOrNoJson() {
+        return this.hasError || !this._jsonString || this._jsonString.trim() === '';
+    }
+
     connectedCallback() {
         this.formatJson();
     }
@@ -242,7 +246,8 @@ export default class PrettyJson extends LightningElement {
         }
     }
 
-    handleCopyToClipboard() {
+    handleCopyToClipboard(event) {
+        console.log('Copy button clicked');
         const jsonToCopy = this._jsonString || '';
         
         if (!jsonToCopy || jsonToCopy.trim() === '') {
@@ -250,13 +255,56 @@ export default class PrettyJson extends LightningElement {
             return;
         }
 
-        // Use the Clipboard API
-        navigator.clipboard.writeText(jsonToCopy).then(() => {
-            this.showToast('JSON copied to clipboard', 'success');
-        }).catch((err) => {
-            console.error('Failed to copy:', err);
-            this.showToast('Failed to copy to clipboard', 'error');
-        });
+        console.log('Attempting to copy JSON:', jsonToCopy.substring(0, 50) + '...');
+
+        // Try modern Clipboard API first
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(jsonToCopy).then(() => {
+                console.log('Successfully copied via Clipboard API');
+                this.showToast('JSON copied to clipboard', 'success');
+            }).catch((err) => {
+                console.error('Clipboard API failed, trying fallback:', err);
+                this.fallbackCopyToClipboard(jsonToCopy);
+            });
+        } else {
+            console.log('Clipboard API not available, using fallback');
+            // Fallback for environments where Clipboard API is not available
+            this.fallbackCopyToClipboard(jsonToCopy);
+        }
+    }
+
+    fallbackCopyToClipboard(text) {
+        try {
+            // Create a temporary textarea element
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            textArea.style.opacity = '0';
+            textArea.setAttribute('readonly', '');
+            
+            // Append to template root for LWC compatibility
+            const container = this.template.querySelector('.json-viewer') || document.body;
+            container.appendChild(textArea);
+            
+            // Select and copy
+            textArea.select();
+            textArea.setSelectionRange(0, text.length); // For mobile devices
+            
+            const successful = document.execCommand('copy');
+            container.removeChild(textArea);
+            
+            if (successful) {
+                console.log('Successfully copied via fallback method');
+                this.showToast('JSON copied to clipboard', 'success');
+            } else {
+                throw new Error('execCommand copy failed');
+            }
+        } catch (err) {
+            console.error('Fallback copy failed:', err);
+            this.showToast('Failed to copy to clipboard. Please select and copy manually.', 'error');
+        }
     }
 
     showToast(message, variant) {
