@@ -12,6 +12,17 @@
                         </h2>
                     </div>
                 </header>
+                <div class="slds-no-flex">
+                    <lightning-button-icon 
+                        icon-name="utility:copy"
+                        alternative-text="Copy to clipboard"
+                        title="Copy to clipboard"
+                        variant="border-filled"
+                        onclick={handleCopyToClipboard}
+                        disabled={hasError}
+                        class="copy-button">
+                    </lightning-button-icon>
+                </div>
             </div>
             <div class="slds-card__body slds-card__body_inner">
                 <template if:true={hasError}>

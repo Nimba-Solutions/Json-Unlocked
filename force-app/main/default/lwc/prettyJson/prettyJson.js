@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
 import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class PrettyJson extends LightningElement {
     _jsonString = '';
@@ -239,5 +240,32 @@ export default class PrettyJson extends LightningElement {
                 container.innerHTML = '';
             }
         }
+    }
+
+    handleCopyToClipboard() {
+        const jsonToCopy = this._jsonString || '';
+        
+        if (!jsonToCopy || jsonToCopy.trim() === '') {
+            this.showToast('No JSON to copy', 'error');
+            return;
+        }
+
+        // Use the Clipboard API
+        navigator.clipboard.writeText(jsonToCopy).then(() => {
+            this.showToast('JSON copied to clipboard', 'success');
+        }).catch((err) => {
+            console.error('Failed to copy:', err);
+            this.showToast('Failed to copy to clipboard', 'error');
+        });
+    }
+
+    showToast(message, variant) {
+        const evt = new ShowToastEvent({
+            title: variant === 'success' ? 'Success' : 'Error',
+            message: message,
+            variant: variant,
+            mode: 'dismissable'
+        });
+        this.dispatchEvent(evt);
     }
 }

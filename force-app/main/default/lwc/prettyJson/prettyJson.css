@@ -4,6 +4,10 @@
     line-height: 1.5;
 }
 
+.copy-button {
+    margin-left: auto;
+}
+
 .json-container {
     overflow-x: auto;
     padding: var(--slds-spacing-medium, 1rem);
